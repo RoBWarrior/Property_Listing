@@ -1,0 +1,47 @@
+<% if ((Array.isArray(success_msg) && success_msg.length) || (Array.isArray(error_msg) && error_msg.length)) { %>
+  <div class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 flex flex-col space-y-4 w-[90%] sm:w-auto max-w-md">
+
+    <% if (Array.isArray(success_msg) && success_msg.length) { %>
+      <% success_msg.forEach(function(msg) { %>
+        <div 
+          x-data="{ show: true }" x-init="setTimeout(() => show = false, 4000)"
+          x-show="show" 
+          x-transition.duration.300ms 
+          x-cloak 
+          class="bg-green-500/10 px-6 py-4 text-green-300 border border-green-600/50 shadow-lg rounded-md flex justify-between items-center backdrop-blur-md"
+        >
+          <p class="font-semibold"><%= msg %></p>
+          <button 
+            @click="show = false" 
+            class="text-green-300 hover:text-green-100 text-xl leading-none ml-4 transition transform active:scale-90 focus:outline-none duration-150"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+      <% }) %>
+    <% } %>
+
+    <% if (Array.isArray(error_msg) && error_msg.length) { %>
+      <% error_msg.forEach(function(msg) { %>
+        <div 
+          x-data="{ show: true }" x-init="setTimeout(() => show = false, 4000)"
+          x-show="show" 
+          x-transition.duration.300ms 
+          x-cloak 
+          class="bg-red-500/10 px-6 py-4 text-red-300 border border-red-600/50 shadow-lg rounded-md flex justify-between items-center backdrop-blur-md"
+        >
+          <p class="font-semibold"><%= msg %></p>
+          <button 
+            @click="show = false" 
+            class="text-red-300 hover:text-red-100 text-xl leading-none ml-4 transition transform active:scale-90 focus:outline-none duration-150"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+      <% }) %>
+    <% } %>
+
+  </div>
+<% } %>

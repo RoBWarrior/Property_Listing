@@ -1,0 +1,144 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 px-6 py-10">
+  <div class="max-w-7xl mx-auto">
+    
+    <!-- Header Section -->
+    <div class="mb-10">
+      <h2 class="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent mb-3">
+        My Listings
+      </h2>
+      <p class="text-gray-400 text-lg">Manage and track all your property listings</p>
+    </div>
+
+    <% if (properties.length === 0) { %>
+      <!-- Empty State -->
+      <div class="flex flex-col items-center justify-center py-20 px-6">
+        <div class="bg-gradient-to-b from-gray-800/80 to-gray-900/80 rounded-3xl p-12 text-center border border-gray-700/50 max-w-md">
+          <div class="w-20 h-20 mx-auto mb-6 bg-cyan-500/10 rounded-full flex items-center justify-center">
+            <svg class="w-10 h-10 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">No Listings Yet</h3>
+          <p class="text-gray-400 mb-6">You haven't listed any properties yet. Start by creating your first listing!</p>
+          <a href="/user/new" class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all transform hover:scale-105">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+            Create Your First Listing
+          </a>
+        </div>
+      </div>
+    <% } else { %>
+      <!-- Listings Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% properties.forEach(property => { %>
+          <div class="group relative bg-gradient-to-b from-gray-800/80 to-gray-900/80 shadow-xl rounded-3xl overflow-hidden border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-2">
+            
+            <!-- Property Link -->
+            <a href="/user/property/<%= property._id %>" class="block">
+              <!-- Image Section -->
+              <div class="relative h-56 w-full bg-gradient-to-br from-gray-700 to-gray-800 overflow-hidden">
+                <% if (property.imageUrl) { %>
+                  <img src="<%= property.imageUrl %>" alt="<%= property.title %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                  <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent opacity-60"></div>
+                <% } else { %>
+                  <div class="flex items-center justify-center h-full text-gray-500">
+                    <svg class="w-16 h-16 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                <% } %>
+                
+                <!-- Status Badge -->
+                <div class="absolute top-4 right-4">
+                  <span class="px-3 py-1 bg-cyan-500/20 backdrop-blur-md border border-cyan-500/50 text-cyan-400 text-xs font-semibold rounded-full">
+                    Active
+                  </span>
+                </div>
+              </div>
+
+              <!-- Content Section -->
+              <div class="p-6">
+                <h3 class="text-2xl font-bold text-white mb-3 line-clamp-2 group-hover:text-cyan-400 transition-colors">
+                  <%= property.title %>
+                </h3>
+                
+                <div class="space-y-2 mb-4">
+                  <div class="flex items-baseline gap-2">
+                    <p class="text-3xl font-extrabold bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
+                      ₹<%= property.price.toLocaleString() %>
+                    </p>
+                  </div>
+                  
+                  <div class="flex items-center text-gray-400">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <p class="text-sm">
+                      <%= property.city %>, <%= property.state %>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Action Buttons -->
+            <div class="px-6 pb-6 flex gap-3">
+              <!-- Edit Button -->
+              <a href="/user/edit/<%= property._id %>"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-gray-800/80 border border-cyan-500/50 text-cyan-400 hover:bg-gray-700/80 hover:border-cyan-400 px-4 py-2.5 rounded-xl text-sm font-medium transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                Edit
+              </a>
+
+              <!-- Delete Button -->
+              <form action="/user/delete/<%= property._id %>" method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this listing? This action cannot be undone.');"
+                class="flex-1">
+                <button type="submit"
+                  class="w-full cursor-pointer inline-flex items-center justify-center gap-2 bg-red-900/30 border border-red-500/50 text-red-400 hover:bg-red-900/50 hover:border-red-400 px-4 py-2.5 rounded-xl text-sm font-medium transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                  Delete
+                </button>
+              </form>
+            </div>
+
+          </div>
+        <% }) %>
+      </div>
+
+      <!-- Stats Summary (Optional) -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-2xl p-6 border border-gray-700/50">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-cyan-500/10 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-white"><%= properties.length %></p>
+              <p class="text-gray-400 text-sm">Active Listings</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+</div>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+</style>

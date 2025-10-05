@@ -1,0 +1,160 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 px-6 py-10">
+  <div class="max-w-7xl mx-auto">
+    
+    <!-- Header Section -->
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h1 class="text-3xl lg:text-4xl font-bold text-white mb-2">
+            Search Results
+          </h1>
+          <div class="flex items-center gap-2 flex-wrap">
+            <p class="text-gray-400">Looking for</p>
+            <span class="px-4 py-1.5 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/40 text-cyan-300 font-semibold rounded-full backdrop-blur-sm">
+              "<%= query %>"
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Results Count -->
+      <% if (properties.length > 0) { %>
+        <div class="inline-flex items-center gap-2 bg-gray-800/50 border border-gray-700/50 rounded-full px-5 py-2.5 backdrop-blur-sm">
+          <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+          </svg>
+          <span class="text-sm text-gray-300">
+            Found <span class="text-cyan-400 font-bold"><%= properties.length %></span> 
+            <%= properties.length === 1 ? 'Property' : 'Properties' %>
+          </span>
+        </div>
+      <% } %>
+    </div>
+
+    <% if (properties.length === 0) { %>
+      <!-- Empty State -->
+      <div class="flex flex-col items-center justify-center py-20 px-6">
+        <div class="bg-gradient-to-b from-gray-800/80 to-gray-900/80 rounded-3xl p-12 text-center border border-gray-700/50 max-w-md">
+          <div class="w-24 h-24 mx-auto mb-6 bg-gray-800/50 rounded-full flex items-center justify-center">
+            <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3">No Results Found</h3>
+          <p class="text-gray-400 mb-6">
+            We couldn't find any properties matching "<span class="text-cyan-400 font-semibold"><%= query %></span>". 
+            Try adjusting your search terms or explore all properties.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="/user" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all transform hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+              Browse All Properties
+            </a>
+            <button onclick="history.back()" class="inline-flex items-center justify-center gap-2 bg-gray-800/80 border border-gray-700 text-gray-300 font-semibold px-6 py-3 rounded-xl hover:bg-gray-700 hover:border-cyan-500/50 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+              </svg>
+              Go Back
+            </button>
+          </div>
+        </div>
+      </div>
+    <% } else { %>
+      <!-- Properties Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <% properties.forEach(property => { %>
+          <div class="group relative bg-gradient-to-b from-gray-800/80 to-gray-900/80 rounded-3xl shadow-xl overflow-hidden border border-gray-700/50 hover:border-cyan-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-2">
+            
+            <!-- Image Section -->
+            <a href="/user/property/<%= property._id %>" class="block relative overflow-hidden">
+              <div class="relative h-56 w-full bg-gradient-to-br from-gray-700 to-gray-800">
+                <% if (property.imageUrl) { %>
+                  <img src="<%= property.imageUrl %>" alt="<%= property.title %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-transparent to-transparent opacity-60"></div>
+                <% } else { %>
+                  <div class="flex items-center justify-center h-full text-gray-500">
+                    <svg class="w-16 h-16 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                <% } %>
+                
+                <!-- Hover Overlay -->
+                <div class="absolute inset-0 bg-cyan-500/0 group-hover:bg-cyan-500/10 transition-all duration-500"></div>
+              </div>
+
+              <!-- Content Section -->
+              <div class="p-6">
+                <h2 class="text-2xl font-bold text-white mb-2 line-clamp-2 group-hover:text-cyan-400 transition-colors">
+                  <%= property.title %>
+                </h2>
+                
+                <div class="flex items-center text-gray-400 mb-3">
+                  <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <p class="text-sm">
+                    <%= property.city %>, <%= property.state %>
+                  </p>
+                </div>
+
+                <div class="flex items-baseline gap-2">
+                  <p class="text-3xl font-extrabold bg-gradient-to-r from-cyan-400 to-cyan-300 bg-clip-text text-transparent">
+                    ₹<%= property.price.toLocaleString() %>
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            <!-- View Details Button (appears on hover) -->
+            <div class="absolute bottom-6 left-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <a href="/user/property/<%= property._id %>" class="block text-center bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-cyan-500/30 transition-all">
+                View Details
+              </a>
+            </div>
+
+          </div>
+        <% }); %>
+      </div>
+
+      <!-- Search Tips -->
+      <div class="mt-12 bg-gradient-to-r from-gray-800/50 to-gray-900/50 border border-gray-700/50 rounded-2xl p-6 backdrop-blur-sm">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 bg-cyan-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-2">Search Tips</h3>
+            <ul class="text-sm text-gray-400 space-y-1">
+              <li>• Try using different keywords or location names</li>
+              <li>• Check your spelling for better results</li>
+              <li>• Use broader search terms for more results</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+</div>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+</style>
